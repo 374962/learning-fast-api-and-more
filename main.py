@@ -1,5 +1,10 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
+from class_model import (Model_user,
+                         User,
+                         Product_input,
+                         Product_response,
+                         Response_model_get_user_id,
+                         Response_instructor_for_experience)
 import random
 app=FastAPI()
 
@@ -13,46 +18,6 @@ instructors = [
     {"id": 5, "name": "Максим", "city": "piter", "experience": 4}
 ]
 
-
-class Instructor(BaseModel):
-    id: int
-    name: str
-    city: str
-    experience: int
-
-
-class Model_user(BaseModel):
-    name: str
-    age: int
-    city: str
-
-
-class User(BaseModel):
-    name: str
-    age : int
-    is_adult: bool
-
-
-class Product_input(BaseModel):
-    name: str
-    price: int
-    count: int
-
-
-class Product_response(BaseModel):
-    name: str
-    price: int
-    count: int
-    total_price: int
-
-
-class Response_model_get_user_id(BaseModel):
-    user_id:int
-    message:str
-
-
-class Response_instructor_for_experience(BaseModel):
-    l:list[Instructor]
 
 
 
