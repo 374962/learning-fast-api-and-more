@@ -18,7 +18,7 @@ def hui():
     return Person(name = "гоша",age = 12)
 
 
-@app.get("/")
+@app.post("/")
 def hello():
     print("hello world!!!")
     return "hello world!!!"
