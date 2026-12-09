@@ -1,7 +1,7 @@
 from fastapi import APIRouter,HTTPException
-from pydantic_models import Task
+from schema.pydantic_models import Task
 from test_data import tasks
-
+import random
 
 
 router = APIRouter(prefix="/tasks")
@@ -30,7 +30,9 @@ async def create_task(name: str,pomodoro_count: int):
 
     task = Task(id = index,
             name = name,
-            pomodoro_count = pomodoro_count)
+            pomodoro_count = pomodoro_count,
+            category_id = random.randint(1,9) #фикс
+            )
     tasks.append(task)
     return task
 
