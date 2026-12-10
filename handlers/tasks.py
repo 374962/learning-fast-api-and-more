@@ -2,6 +2,7 @@ from fastapi import APIRouter,HTTPException
 from schema.pydantic_models import Task
 from test_data import tasks
 import random
+from database import connect_database
 
 
 router = APIRouter(prefix="/tasks")
@@ -9,15 +10,21 @@ router = APIRouter(prefix="/tasks")
 
 @router.get("/",response_model = list[Task])
 async def get_all_tasks():
-    return tasks
+    con = connect_database()
+    cursor = con.cursor()
+    res = cursor.execute("SELECT * FROM tasks;").fetchall()
+    print(type(res))
+    con.close()
+    return res
 
 
-@router.get("/{id_task}",response_model = Task)
+@router.get("/{id_task}")
 async def get_tasks_by_id(id_task: int):
-    for task in tasks:
-        if task["id"] == id_task:
-            return task
-    raise HTTPException(status_code = 404,detail = "не найдено")
+    con = connect_database()
+    cursor = con.cursor()
+    res: Task = cursor.execute("SELECT * FROM tasks WHERE id == ?",(id_task,)).fetchone()
+    print(type(res))
+    return res
 
 
 @router.post("/",response_model = Task)
