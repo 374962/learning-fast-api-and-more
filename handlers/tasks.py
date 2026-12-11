@@ -14,7 +14,7 @@ async def get_all_tasks():
     cursor = con.cursor()
     res = cursor.execute("SELECT * FROM tasks;").fetchall()
     con.close()
-    return res
+    return [dict(row) for row in res]
 
 
 @router.get("/{id_task}")
@@ -27,7 +27,7 @@ async def get_tasks_by_id(id_task: int):
         raise HTTPException(status_code = 404,detail = "не найдено")
 
     con.close()
-    return res
+    return dict(res)
 
 
 
@@ -42,8 +42,9 @@ async def create_task(name: str,pomodoro_count: int, categories_id: int):
         raise HTTPException(status_code = 400,detail = "error")
 
     con.commit()
+    last_id = cursor.lastrowid
     con.close()
-    return {"id" : cursor.lastrowid}
+    return {"id" : last_id}
 
 
 
@@ -58,10 +59,30 @@ async def patch_task_by_name(id_task: int,name: str):
         raise HTTPException(status_code = 404,detail = "ошибка")
 
     con.commit()
+
     con.close()
     return await get_tasks_by_id(id_task)
-    
 
+    
+@router.put("/{id_task}")
+async def put_task(id_task: int,name: str,pomodoro_count: int,categories_id: int):
+    con = connect_database()
+    cursor = con.cursor()
+    cursor.execute("UPDATE tasks SET name = ?,pomodoro_count = ?,categories_id = ? WHERE id == ?",(name,pomodoro_count,categories_id,id_task,))
+    if cursor.rowcount == 0:
+        con.rollback()
+        con.close()
+        raise HTTPException(status_code = 404,detail = "не найдено")
+    
+    con.commit()
+    con.close()
+    return await get_tasks_by_id(id_task)
+
+
+
+
+
+    
 
 @router.delete("/{id_task}")
 async def delete_task(id_task: int):
@@ -71,7 +92,7 @@ async def delete_task(id_task: int):
     if cursor.rowcount == 0:
         con.rollback()
         con.close()
-        raise HTTPException(status_code = 400,detail = "ошибка")
+        raise HTTPException(status_code = 404,detail = "ошибка")
 
     con.commit()
     con.close()

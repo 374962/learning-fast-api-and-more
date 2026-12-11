@@ -4,5 +4,7 @@ from settings import Settings
 settings = Settings()
 
 def connect_database():
-    return sqlite3.connect(settings.name_database)
+    con = sqlite3.connect(settings.name_database)
+    con.row_factory = sqlite3.Row
+    return con
 
