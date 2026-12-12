@@ -77,11 +77,6 @@ async def put_task(id_task: int,name: str,pomodoro_count: int,categories_id: int
     return await get_tasks_by_id(id_task)
 
 
-
-
-
-    
-
 @router.delete("/{id_task}")
 async def delete_task(id_task: int):
     con = connect_database()

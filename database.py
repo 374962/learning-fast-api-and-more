@@ -1,10 +1,16 @@
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 import sqlite3
 from settings import Settings
 
+
+engine = create_engine("sqlite:///database.db")
+
+session = sessionmaker(engine)
+
+
 settings = Settings()
 
-def connect_database():
-    con = sqlite3.connect(settings.name_database)
-    con.row_factory = sqlite3.Row
-    return con
+def get_session():
+    return session
 
