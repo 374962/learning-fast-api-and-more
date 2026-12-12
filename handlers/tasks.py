@@ -1,7 +1,5 @@
 from fastapi import APIRouter,HTTPException
 from schema.pydantic_models import Task
-from test_data import tasks
-import random
 from database import connect_database
 
 
