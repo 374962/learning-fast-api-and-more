@@ -28,15 +28,12 @@ def get_tasks_by_id_repo(id_task: int):
 
 
 def patch_tasks(id_task: int,name: str):
+    get_tasks_by_id_repo(id_task)
     ses = get_session()
-    req = update(Task).where(Task.id == id_task).values(name = name).returning(Task.id)
+    req = update(Task).where(Task.id == id_task).values(name = name)
     with ses() as session:
-        res = session.execute(req)
-        patched_id = res.scalar_one_or_none()
+        session.execute(req)
         session.commit()
-
-    if patched_id is None:
-        raise HTTPException(status_code = 404,detail = "не найдено")
 
     return get_tasks_by_id_repo(id_task)
 
