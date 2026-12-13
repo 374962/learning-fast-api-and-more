@@ -42,14 +42,13 @@ def patch_tasks(id_task: int,name: str):
 
 
 def delete_task(id_task: int):
+    delete_task = get_tasks_by_id_repo(id_task)
     ses = get_session()
-    req = delete(Task).where(Task.id == id_task).returning(Task.id)
+    req = delete(Task).where(Task.id == id_task)
     with ses() as session:
-        res = session.execute(req)
-        delete_id = res.scalar_one_or_none()
+        session.execute(req)
         session.commit()
-
-    return delete_id is not None
+    return delete_task
     
     
 

@@ -26,7 +26,7 @@ async def create_task(name: str,pomodoro_count: int,category_id: int):
 
 
 
-@router.delete("/{id_task}",response_model = bool)
+@router.delete("/{id_task}",response_model = Task_pydantic)
 async def delete_task_handler(id_task: int):
     return delete_task(id_task)
 
